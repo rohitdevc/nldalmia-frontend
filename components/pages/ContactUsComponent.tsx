@@ -338,7 +338,7 @@ export default function ContactUsComponent({ banner, introduction, enquiry_reaso
               </span>
               <div className="flex flex-col gap-2">
                 <h2 className="font-georgia text-xl font-semibold">Call Us</h2>
-                <Link href="tel:+916389222555">+91 6389222555</Link>
+                <Link href="tel:+912242990033">022 4299 0033</Link>
               </div>
             </div>
           </div>
