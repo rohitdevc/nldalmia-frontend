@@ -24,9 +24,9 @@ export default function SingleBlog({blog}: Props) {
     
     return (
         <div className="flex flex-col gap-4">
-            <div className="w-full">
+            <Link href={basePath + blog.blog_url_slug} className="w-full">
                 <Image src={blog.blog_thumbnail || `${basePath}logo.svg`} alt={blog.blog_thumbnail_alt || blog.blog_title} width={600} height={600} className="object-cover w-full h-full" />
-            </div>
+            </Link>
             <h2 className="font-georgia text-xl">{blog.blog_title}</h2>
             <ul className="flex gap-10 text-[#4E4E4E]">
             <li>{dayjs.utc(blog.blog_published_date).format('Do MMMM, YYYY')}</li>

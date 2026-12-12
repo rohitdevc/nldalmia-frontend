@@ -27,7 +27,7 @@ export async function apiFetch<T>(endpoint: string, options: RequestInit = {}): 
         cache: method === "GET" && !options.cache ? "force-cache" : options.cache,
         next: {
             ...options.next,
-            revalidate: method === "GET" ? 3600 : 0,
+            revalidate: method === "GET" ? 1800 : 0,
         },
     });
     

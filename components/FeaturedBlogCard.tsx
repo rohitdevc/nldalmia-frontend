@@ -22,13 +22,13 @@ export default function FeaturedBlogCard({blog_featured, blog_width}: Props) {
         <div className={`w-full flex gap-4 flex-col dynamic-width`} style={{
             '--lg-width': `${blog_width}%`
             } as React.CSSProperties}>
-            <div className="w-full lg:h-100">
+            <Link href={basePath + blog_featured.blog_url_slug} className="w-full lg:h-100">
             {
                 blog_featured.blog_thumbnail && (
                 <Image src={blog_featured.blog_thumbnail} alt={blog_featured.blog_thumbnail_alt} width={600} height={600} className="object-cover object-left w-full h-full" />
                 )
             }
-            </div>
+            </Link>
             <h2 className="font-georgia text-xl">{blog_featured.blog_title}</h2>
             <ul className="flex gap-10 text-[#4E4E4E]">
                 <li>{dayjs.utc(blog_featured.blog_published_date).format('Do MMMM, YYYY')}</li>

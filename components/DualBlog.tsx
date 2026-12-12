@@ -24,9 +24,9 @@ export default function DualBlog({blog}: Props) {
 
     return (
         <div className="flex flex-col lg:flex-row gap-5">
-            <div className="lg:w-50 lg:h-50">
+            <Link className="lg:w-50 lg:h-50" href={basePath + blog.blog_url_slug}>
                 <Image src={blog.blog_thumbnail || `${basePath}logo.svg`} alt={blog.blog_thumbnail_alt} width={600} height={600} className="object-cover object-left w-full h-full" />
-            </div>
+            </Link>
             <div className="flex gap-2 flex-col flex-1">
             <h2 className="font-georgia text-lg">{blog.blog_title}</h2>
             <ul className="flex gap-10 text-[#4E4E4E]">

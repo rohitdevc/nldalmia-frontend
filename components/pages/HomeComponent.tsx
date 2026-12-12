@@ -638,7 +638,7 @@ export default function HomeComponent({banner, announcements, introduction, care
                       </div>
                     </div>
 
-                    <div className={`absolute top-0 left-0 inset-0 flex flex-col bg-[#800000] transform origin-center transition-opacity duration-300 opacity-0 group-hover:opacity-100 ${activeBlog === key ? "opacity-100" : "opacity-0"}`}>
+                    <Link href={basePath + blog.blog_url_slug} className={`absolute top-0 left-0 inset-0 flex flex-col bg-[#800000] transform origin-center transition-opacity duration-300 opacity-0 group-hover:opacity-100 ${activeBlog === key ? "opacity-100" : "opacity-0"}`}>
                       <div className="flex justify-end mt-4 mr-4">
                         <span className="bg-white text-burgundy text-xs px-1 py-1 lg:px-3 lg:py-2">{dayjs.utc(new Date(blog.blog_published_date)).format('Do MMM, YYYY')}</span>
                       </div>
@@ -664,7 +664,7 @@ export default function HomeComponent({banner, announcements, introduction, care
                           }
                         </ul>
                       </div>
-                    </div>
+                    </Link>
 
                   </div>
               </SwiperSlide>
