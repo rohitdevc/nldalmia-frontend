@@ -89,27 +89,29 @@ export default function ProgramComponent({ program}: PageProps) {
 
   useEffect(() => {
     async function getIp() {
-      const res = await fetch(basePath + "api/ip");
-      const data = await res.json();
-      setIp(data.ip);
+        const res = await fetch(basePath + "api/ip");
+        const data = await res.json();
+        setIp(data.ip);
     }
 
-    setHeaderProps({
-      onDownloadBrochureClick: handleDownloadBrochure,
-      programPage: true,
-      programApplicationLink: program.program_application_link,
-      programEligibilityFees: program.program_eligibility_and_fees,
-      programBrochureAvailable,
-    })
+    setHeaderProps(prev => ({
+          ...prev,
+          onDownloadBrochureClick: handleDownloadBrochure,
+          programPage: true,
+          programApplicationLink: program.program_application_link,
+          programEligibilityFees: program.program_eligibility_and_fees,
+          programBrochureAvailable,
+      }));
 
-    getIp();
-  }, []);
+      getIp();
+    }, []);
 
-  useEffect(() => {
-      setHeaderProps({
-        showLoader
-      });
-  }, [showLoader, setHeaderProps]);
+    useEffect(() => {
+      setHeaderProps(prev => ({
+          ...prev,
+          showLoader
+      }));
+    }, [showLoader, setHeaderProps]);
 
   const brochureDownloadFullNameRef = useRef<HTMLInputElement | null>(null);
   const brochureDownloadEmailIDRef = useRef<HTMLInputElement | null>(null);

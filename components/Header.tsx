@@ -165,7 +165,7 @@ export default function Header({ program_categories, common_programs, ticker_api
             <header className={`w-full bg-white`}>
                 <div className="w-full flex gap-2 justify-between items-center px-5 text-sm bg-white relative h-16 z-1">
                     <Link href={`${basePath}`}>
-                        <Image src={`${basePath}logo.svg`} width={200} height={60} alt="NL Dalmia Logo" className="w-30 md:w-50" />
+                        <Image src={`${basePath}logo.svg`} loading="eager" width={200} height={60} alt="NL Dalmia Logo" className="w-30 md:w-50" />
                     </Link>
                     <ul className="gap-5 lg:gap-4 xl:gap-2 items-center hidden lg:flex h-full text-[13.5px] xl:text-sm">
                         <li className="group relative">
@@ -533,7 +533,7 @@ export default function Header({ program_categories, common_programs, ticker_api
                     </div>
                 </div>
                 {
-                    programPage && (programEligibilityFees || programBrochureAvailable || programApplicationLink) && (
+                    programPage && (
                     <div className="w-full bg-[#FFCC33] flex justify-center sm:justify-end">
                         <ul className="flex gap-3 text-white my-2 sm:my-3 lg:my-3 mx-1 sm:mx-8">
                             {
@@ -557,6 +557,9 @@ export default function Header({ program_categories, common_programs, ticker_api
                                     </li>
                                 )
                             }
+                            <li>
+                                <Link className="bg-[#800000] px-1 lg:px-5 py-2 text-[10px] sm:text-sm" href="tel:+919137932092" target="_blank">Book Free Counselling</Link>
+                            </li>
                         </ul>
                     </div>
                     )

@@ -1,6 +1,12 @@
 'use client'
 import { createContext, useContext, useState, RefObject } from 'react'
 
+export type PlacementLatestBrochure = {
+    intro_pdf?: string;
+    brochure_pdf?: string;
+    [key: string]: any;
+}
+
 type HeaderProps = {
     onDownloadBrochureClick?: () => void;
     admissionPage?: boolean;
@@ -8,7 +14,7 @@ type HeaderProps = {
     alumniPage?: boolean;
     alumniPortal?: string;
     alumniAssociation?: string;
-    placement_latest_brochure?: object;
+    placement_latest_brochure?: PlacementLatestBrochure;
     placementsPage?: boolean;
     eventRegistrationURL?: string;
     showLoader?: boolean
@@ -19,7 +25,12 @@ type HeaderProps = {
     programsRef?: RefObject<HTMLDivElement | null>;
 }
 
-const HeaderContext = createContext<any>(null)
+type HeaderContextType = {
+    headerProps: HeaderProps;
+    setHeaderProps: React.Dispatch<React.SetStateAction<HeaderProps>>;
+}
+
+const HeaderContext = createContext<HeaderContextType | null>(null)
 
 export function HeaderProvider({ children }: { children: React.ReactNode }) {
     const [headerProps, setHeaderProps ] = useState<HeaderProps>({})
@@ -32,5 +43,11 @@ export function HeaderProvider({ children }: { children: React.ReactNode }) {
 }
 
 export function useHeader() {
-    return useContext(HeaderContext)
+    const context = useContext(HeaderContext);
+
+    if (!context) {
+        throw new Error('useHeader must be used within HeaderProvider');
+    }
+
+    return context;
 }
