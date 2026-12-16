@@ -40,6 +40,7 @@ type PageProps = {
 import { useHeader } from "@/context/HeaderContext";
 import TestimonialSlider from "../TestimonialSlider";
 import SwiperNav from "../SwiperNav";
+import FAQsComponent from "../FAQs";
 
 export default function FacultyDevelopmentProgramsComponent({ banner, introduction, why_choose_introduction, programs_introduction, programs, testimonial_introduction, testimonials, faqs_introduction, faqs, enquiry}: PageProps) {
   const basePath = process.env.NEXT_PUBLIC_PATH;
@@ -76,32 +77,24 @@ export default function FacultyDevelopmentProgramsComponent({ banner, introducti
 
   const videoPopupRef = useRef<YTVideoPopupHandle>(null);
 
-  const faq_categories: string[] = [];
-
-  const faqs_data: Record<string, FAQs[]> = {};
+  const faqs_data: { category_title: string; faqs: FAQs[] }[] = [];
 
   faqs.forEach((faq) => {
-    if(!faq_categories.includes(faq.faq_category_title)) {
-      faq_categories.push(faq.faq_category_title)
+    let category = faqs_data.find(
+      (item) => item.category_title === faq.faq_category_title
+    );
+
+    if (!category) {
+      category = {
+        category_title: faq.faq_category_title,
+        faqs: [],
+      };
+
+      faqs_data.push(category);
     }
 
-    if (!faqs_data[faq.faq_category_title]) {
-      faqs_data[faq.faq_category_title] = [];
-    }
-
-    faqs_data[faq.faq_category_title].push(faq);
-  })
-
-  const [activeFAQCategory, updateActiveFAQCategory] = useState(faq_categories.length > 0 ? faq_categories[0] : '');
-  const [openFAQ, toggleFAQAccordian] = useState(0);
-
-  const FAQs = useRef<HTMLDivElement | null>(null);
-
-  const updateActiveFAQCategoryFunc = (faq_category_title: string): void => {
-    updateActiveFAQCategory(faq_category_title);
-    toggleFAQAccordian(0);
-    scrollWithOffset(FAQs);
-  }
+    category.faqs.push(faq);
+  });
 
   const programsRef = useRef<HTMLDivElement | null>(null);
 
@@ -280,57 +273,13 @@ export default function FacultyDevelopmentProgramsComponent({ banner, introducti
         </div>
       )}
       {
-        faq_categories && faq_categories.length > 0 && (
+        faqs_data && faqs_data.length > 0 && (
         <div className="w-full flex flex-col gap-5 px-5 sm:px-10 md:px-15 xl:px-20 2xl:px-30 py-10">
           <Intro
           introTitle={faqs_introduction.intro_title}
           introCaption={faqs_introduction.intro_caption}
           introDescription={faqs_introduction.intro_description} />
-          <div className="flex flex-col md:flex-row md:gap-5 lg:gap-10">
-              <ul className="md:w-[25%] lg:w-[20%] pr-5 flex flex-col gap-3 lg:gap-5 text-burgundy justify-center items-center md:justify-start md:items-start">
-                {
-                  faq_categories.map((faq_category, key) => (
-                    <li className={`group cursor-pointer transition-all duration-300 ${activeFAQCategory === faq_category ? 'text-2xl' : 'text-lg'}`} key={key} onClick={() => updateActiveFAQCategoryFunc(faq_category)}>
-                      <span className="relative">
-                        {faq_category}
-                        <span className={`absolute w-full h-[0.1rem] -bottom-1 left-0 bg-[#800000] transform origin-center transition-transform duration-300 scale-x-0 group-hover:scale-x-100 ${activeFAQCategory === (faq_category) ? 'scale-x-100' : ''}`}></span>
-                      </span>
-                    </li>
-                  ))
-                }
-              </ul>
-              <div className="md:w-[75%] lg:w-[80%] md:border-l-[0.5px] border-[#800000]" ref={FAQs}>
-                {
-                    faq_categories.map((faq_category, key) => (
-                    <div className={`w-full ${activeFAQCategory === faq_category ? '' : 'hidden'}`} key={key}>
-                      {
-                        faqs_data[faq_category].map((faqs, faq_key) => (
-                          <div className={`w-full py-5 ${faqs_data[faq_category].length !== (faq_key + 1) ? 'border-b' : '' } border-[#800000] `} key={faq_key}>
-                            <div className="flex flex-col gap-3 md:px-10">
-                              <div className="flex flex-row justify-between gap-5 w-full cursor-pointer" onClick={() => toggleFAQAccordian(faq_key)}>
-                                <div className="flex gap-5 justify-center items-center">
-                                  <h2 className="font-georgia text-xl">{faqs.faq_question}</h2>
-                                </div>
-                                <IoIosArrowDown size={20} className={`transition-all duration-300 ${openFAQ === faq_key ? "rotate-180" : ''}`} />
-                              </div>
-                              <div className={`overflow-hidden transition-all duration-300 flex flex-col gap-5 ${openFAQ === faq_key ? "max-h-[fit-content] scale-y-100" : "max-h-0 scale-y-0"}`}>
-                                <div className="text-[#4E4E4E] university_description">
-                                  {
-                                    faqs.faq_answer && (
-                                      <p className="text-sm">{parser(nl2br(faqs.faq_answer))}</p>
-                                    )
-                                  }
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        ))
-                      }
-                    </div>
-                  ))
-                }
-              </div>
-            </div>
+          <FAQsComponent faqs_data={faqs_data} />
         </div>
           )
       }

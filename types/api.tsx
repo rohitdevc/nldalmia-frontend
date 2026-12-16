@@ -354,6 +354,11 @@ export interface InternationalUniversities {
     international_university_logo_alt: string;
 }
 
+export interface FAQProp {
+  faq_question: string;
+  faq_answer: string;
+}
+
 export interface AdmissionPrograms {
     program_name: string;
     program_description: string;
@@ -748,6 +753,7 @@ type ProgramInternationalPartner = {
     program_international_partner_name: string;
     program_international_partner_country: string;
     program_international_partner_description: string;
+    program_international_partner_url: string;
     program_international_partner_logo: string;
 }
 
@@ -779,6 +785,16 @@ type ProgramTestimonial = {
     program_testimonial_image: string;
 }
 
+export interface ProgramFAQTab {
+    program_faq_tab_content_question: string;
+    program_faq_tab_content_answer: string;
+}
+
+export interface ProgramFAQ {
+    program_faq_tab_title: string;
+    program_faq_tabs: ProgramFAQTab[]
+}
+
 export interface Program {
     program_name: string;
     program_introduction_caption: string;
@@ -795,6 +811,10 @@ export interface Program {
     program_international_partner_description: string;
     program_international_partners: ProgramInternationalPartner[];
     program_outcomes: ProgramOutcome[]
+    program_curriculum_description: string;
+    program_faq_caption: string;
+    program_faq_description: string;
+    program_faqs: ProgramFAQ[]
     program_advantage_image: string;
     program_advantages: ProgramAdvantage[]
     program_application_title: string;

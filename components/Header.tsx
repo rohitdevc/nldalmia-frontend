@@ -74,7 +74,11 @@ export default function Header({ program_categories, common_programs, ticker_api
     const [showSearchResults, updateShowSearchResults] = useState(false);
 
     const search_results = useMemo(() => {
-        if(!searchValue.trim()) updateShowSearchResults(false); return [];
+        
+        if(!searchValue.trim()) {
+            updateShowSearchResults(false);
+            return [];
+        }
 
         return fuse.search(searchValue).map(r => r.item)
     }, [searchValue])
@@ -105,7 +109,7 @@ export default function Header({ program_categories, common_programs, ticker_api
             <div className="w-full">
                 {
                     ticker_api && ticker_api.ticker_caption && (
-                        <ul className="w-full bg-[#FFCC33] flex gap-2 items-center justify-center flex-col md:flex-row md:gap-5 py-2 font-semibold">
+                        <ul className="w-full bg-[#FFCC33] flex gap-2 items-center justify-center text-center flex-col md:flex-row md:gap-5 py-2 font-semibold">
                             <li className="text-sm">{ticker_api.ticker_caption} </li>
                                     <li>
                                         <ul className="flex gap-5">

@@ -23,7 +23,7 @@ export default function DualBlog({blog}: Props) {
     const basePath = process.env.NEXT_PUBLIC_PATH;
 
     return (
-        <div className="flex flex-col lg:flex-row gap-5">
+        <Link href={basePath + blog.blog_url_slug} className="flex flex-col lg:flex-row gap-5">
             <Link className="lg:w-50 lg:h-50" href={basePath + blog.blog_url_slug}>
                 <Image src={blog.blog_thumbnail || `${basePath}logo.svg`} alt={blog.blog_thumbnail_alt} width={600} height={600} className="object-cover object-left w-full h-full" />
             </Link>
@@ -31,9 +31,7 @@ export default function DualBlog({blog}: Props) {
             <h2 className="font-georgia text-lg">{blog.blog_title}</h2>
             <ul className="flex gap-10 text-[#4E4E4E]">
                 <li>{dayjs.utc(blog.blog_published_date).format('Do MMMM, YYYY')}</li>
-                <li>
-                <Link href={basePath + blog.blog_category_url_slug}>{blog.blog_category_name}</Link>
-                </li>
+                <li>{blog.blog_category_name}</li>
             </ul>
             {
                 blog.blog_preview && (
@@ -42,6 +40,6 @@ export default function DualBlog({blog}: Props) {
             }
             <Link href={basePath + blog.blog_url_slug} className="text-burgundy flex gap-1 items-center hover:border-b w-fit">Learn More <MdArrowOutward size={15} /></Link>
             </div>
-        </div>
+        </Link>
     )
 }

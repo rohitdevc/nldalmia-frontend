@@ -23,19 +23,17 @@ export default function SingleBlog({blog}: Props) {
     const basePath = process.env.NEXT_PUBLIC_PATH;
     
     return (
-        <div className="flex flex-col gap-4">
+        <Link href={basePath + blog.blog_url_slug} className="flex flex-col gap-4">
             <Link href={basePath + blog.blog_url_slug} className="w-full">
                 <Image src={blog.blog_thumbnail || `${basePath}logo.svg`} alt={blog.blog_thumbnail_alt || blog.blog_title} width={600} height={600} className="object-cover w-full h-full" />
             </Link>
             <h2 className="font-georgia text-xl">{blog.blog_title}</h2>
             <ul className="flex gap-10 text-[#4E4E4E]">
             <li>{dayjs.utc(blog.blog_published_date).format('Do MMMM, YYYY')}</li>
-            <li>
-                <Link href={basePath + blog.blog_category_url_slug}>{blog.blog_category_name}</Link>
-            </li>
+            <li>{blog.blog_category_name}</li>
             </ul>
             <p className="text-[#4E4E4E] text-sm">{parser(nl2br(cliTruncate(blog.blog_preview, 200)))}</p>
             <Link href={basePath + blog.blog_url_slug} className="text-burgundy flex gap-1 items-center hover:border-b w-fit">Learn More <MdArrowOutward size={15} /></Link>
-        </div>
+        </Link>
     )
 }
