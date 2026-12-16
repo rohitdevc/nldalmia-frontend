@@ -20,13 +20,14 @@ import Intro from "@/components/Intro";
 import CenterIntro from "@/components/CenterIntro";
 import YTVideoPopUp, { YTVideoPopupHandle } from "@/components/YouTubeVideo";
 import scrollWithOffset from "../scrollWithOffset";
+import FAQsComponent from "../FAQs";
 
 import "swiper/css";
 import "swiper/css/navigation";
 
 import { FaPlayCircle, FaCheck } from "react-icons/fa";
 import { IoIosArrowDown, IoMdClose } from "react-icons/io";
-import { Program } from "@/types/api";
+import { Program, FAQProp } from "@/types/api";
 import { ProgramDownloadBrochureFormErrors, ProgramDownloadBrochure } from "@/types/forms";
 
 import { useSanitizeTable } from "@/hooks/useSanitizeTable";
@@ -268,6 +269,28 @@ export default function ProgramComponent({ program}: PageProps) {
   
   useSanitizeTable();
 
+  const faqs_data: { category_title: string; faqs: FAQProp[] }[] = [];
+  
+  if(program.program_faqs && program.program_faqs.length > 0) {
+    program.program_faqs.forEach((faq) => {
+      let category = faqs_data.find(
+        (item) => item.category_title === faq.program_faq_tab_title
+      );
+
+      if (!category) {
+        category = {
+          category_title: faq.program_faq_tab_title,
+          faqs: faq.program_faq_tabs.map((faq_single) => ({
+            faq_question: faq_single.program_faq_tab_content_question,
+            faq_answer: faq_single.program_faq_tab_content_answer
+          })),
+        }
+
+        faqs_data.push(category);
+      }
+    });
+  }
+
   const program_admission_tabs: string[] = [];
 
   program.program_admissions.forEach((program_admission) => {
@@ -394,6 +417,11 @@ export default function ProgramComponent({ program}: PageProps) {
                         {
                           international_partner.program_international_partner_description && (
                             <p className="h-40 overflow-y-auto scrollbar-thin hover:scrollbar-thumb-black/40">{parser(nl2br(international_partner.program_international_partner_description))}</p>
+                          )
+                        }
+                        {
+                          international_partner.program_international_partner_url && (
+                          <Link href={`${international_partner.program_international_partner_url}?utm_source=NLDalmia`} target="_blank" className="bg-[#800000] px-3 py-1 w-fit text-white">Know More</Link>
                           )
                         }
                       </div>
@@ -526,6 +554,21 @@ export default function ProgramComponent({ program}: PageProps) {
         </div>
         )
         }
+      {
+        faqs_data && faqs_data.length > 0 && (
+        <div className="w-full flex flex-col gap-5 px-5 sm:px-10 md:px-15 xl:px-20 2xl:px-30 py-5 sm:py-10 hidden">
+          {
+            faqs_data && faqs_data.length > 0 && (
+            <Intro
+            introTitle="FAQs"
+            introCaption={program.program_faq_caption}
+            introDescription={program.program_faq_description} />
+            )
+          }
+          <FAQsComponent faqs_data={faqs_data} />
+        </div>
+        )
+      }
       {
         program.program_testimonials && program.program_testimonials.length > 0 && (
         <div className="w-full flex flex-col gap-5 px-5 sm:px-10 md:px-15 xl:px-20 py-5">
