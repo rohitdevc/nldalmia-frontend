@@ -659,7 +659,7 @@ export default function HomeComponent({banner, announcements, introduction, care
                         <ul className="flex mt-auto text-sm">
                           {
                             blog.blog_url_slug && (
-                              <li><Link href={basePath + blog.blog_url_slug} className="underline">Learn More</Link></li>
+                              <li className="underline">Learn More</li>
                             )
                           }
                         </ul>

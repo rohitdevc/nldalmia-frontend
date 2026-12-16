@@ -127,7 +127,7 @@ export default function BlogComponent({banner, blog_category_url_slug, introduct
       <div className="w-full px-5 sm:px-10 md:px-15 xl:px-20 2xl:px-30 py-10">
         {
           blog_categories && blog_categories.length > 0 && !blog_category_url_slug && (
-          <ul className="flex flex-col flex-wrap sm:flex-row gap-5 lg:gap-10 justify-center items-center py-5">
+          <ul className="flex flex-wrap gap-5 lg:gap-10 justify-center items-center py-5">
             <li className="group">
                 <span className="relative cursor-pointer" onClick={() => updateActiveBlogs('All')}>
                     <span>All</span>

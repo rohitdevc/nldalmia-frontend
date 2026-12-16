@@ -13,6 +13,7 @@ import { Blog, BlogListing } from "@/types/api";
 import parser from 'html-react-parser';
 import DualBlog from "../DualBlog";
 import SingleBlog from "../SingleBlog";
+import FloatingShare from "../FloatingShare";
 
 type PageProps = {
   blog: Blog
@@ -87,6 +88,7 @@ export default function BlogDetailsComponent({blog, related_blog}: PageProps) {
         </div>
         )
       }
+      <FloatingShare blogTitle={blog.blog_title} blogUrl={basePath + blog.canonical_tag} />
     </main>
   );
 }
