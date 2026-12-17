@@ -2,7 +2,10 @@ import Redis from "ioredis";
 import { RateLimiterRedis } from "rate-limiter-flexible";
 import { NextRequest, NextResponse } from "next/server";
 
-const redis = new Redis(process.env.REDIS_URL!);
+const redis = new Redis({
+  host: process.env.REDIS_HOST || "localhost",
+  port: Number(process.env.REDIS_PORT || 6379),
+});
 
 const limiters = {
     contact: new RateLimiterRedis({

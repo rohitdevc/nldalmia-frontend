@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -5,7 +6,7 @@ import {
   FaShareAlt,
   FaFacebookF,
   FaLinkedinIn,
-  FaWhatsapp
+  FaWhatsapp,
 } from "react-icons/fa";
 import { FaXTwitter as XIcon } from "react-icons/fa6";
 
@@ -20,31 +21,38 @@ export default function FloatingShare({
 }: FloatingShareProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isHoverDevice, setIsHoverDevice] = useState(false);
+  const [shareUrl, setShareUrl] = useState("");
 
   useEffect(() => {
+    // Detect hover-capable devices
     const mediaQuery = window.matchMedia(
       "(hover: hover) and (pointer: fine)"
     );
 
-    const updateDevice = () => setIsHoverDevice(mediaQuery.matches);
+    const updateDevice = () => {
+      setIsHoverDevice(mediaQuery.matches);
+    };
 
     updateDevice();
+
     mediaQuery.addEventListener("change", updateDevice);
 
-    return () => mediaQuery.removeEventListener("change", updateDevice);
-  }, []);
+    // Generate share URL
+    const url = blogUrl
+      ? new URL(blogUrl, window.location.origin).href
+      : window.location.href;
 
-  const shareUrl = blogUrl
-    ? new URL(blogUrl, window.location.origin).href
-    : typeof window !== "undefined"
-      ? window.location.href
-      : "";
+    setShareUrl(url);
+
+    return () => {
+      mediaQuery.removeEventListener("change", updateDevice);
+    };
+  }, [blogUrl]);
 
   const shareText = `${blogTitle} - Learn more: ${shareUrl}`;
 
   const encodedUrl = encodeURIComponent(shareUrl);
   const encodedText = encodeURIComponent(shareText);
-  const encodedTitle = encodeURIComponent(blogTitle);
 
   const socialLinks = [
     {
@@ -70,11 +78,12 @@ export default function FloatingShare({
       icon: <FaWhatsapp />,
       url: `https://api.whatsapp.com/send?text=${encodedText}`,
       color: "bg-[#25D366]",
-    }
+    },
   ];
 
   return (
-    <div className="fixed bottom-25 right-7 z-50 flex flex-col items-center gap-3 cursor-pointer hidden"
+    <div
+      className="fixed bottom-25 right-7 z-50 flex flex-col items-center gap-3 cursor-pointer hidden"
       onMouseEnter={() => {
         if (isHoverDevice) setIsOpen(true);
       }}
@@ -94,7 +103,7 @@ export default function FloatingShare({
           <a
             key={social.name}
             href={social.url}
-            target={social.name === "Email" ? undefined : "_blank"}
+            target="_blank"
             rel="noopener noreferrer"
             aria-label={`Share on ${social.name}`}
             title={social.name}
