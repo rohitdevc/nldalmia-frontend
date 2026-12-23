@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -83,7 +82,7 @@ export default function FloatingShare({
 
   return (
     <div
-      className="fixed bottom-25 right-7 z-50 flex flex-col items-center gap-3 cursor-pointer hidden"
+      className="fixed bottom-25 right-7 z-50 flex flex-col items-center gap-3 cursor-pointer"
       onMouseEnter={() => {
         if (isHoverDevice) setIsOpen(true);
       }}
