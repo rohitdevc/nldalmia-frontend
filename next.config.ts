@@ -913,11 +913,6 @@ const nextConfig: NextConfig = {
 				permanent: true,
 			},
 			{
-				source: '/:path*\\.txt',
-				destination: '/',
-				permanent: true,
-			},
-			{
 				source: '/:path*\\.zip',
 				destination: '/',
 				permanent: true,
